@@ -1,0 +1,32 @@
+{
+  "name": "Paliwo — Kalkulator i Paliwomat",
+  "short_name": "Paliwo",
+  "description": "Kalkulator kosztów trasy, licznik tankowania pod paliwomat oraz historia paragonów paliwowych. Działa w 100% offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fccf04",
+  "theme_color": "#fccf04",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

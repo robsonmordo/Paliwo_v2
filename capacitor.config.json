@@ -1,0 +1,11 @@
+{
+  "appId": "com.paliwo.app",
+  "appName": "Paliwo",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

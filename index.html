@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="paliwo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fccf04" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Paliwo" />
+  <title>Paliwo — Kalkulator i Paliwomat</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <style>
+    /* ========= THEME VARIABLES ========= */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #171b22;
+      --surface-2: #212733;
+      --surface-3: #2a3140;
+      --border: #2e3646;
+      --border-w: 1px;
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #0f1115;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --blue: #38bdf8;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --hero-bg: linear-gradient(135deg, #1d2330 0%, #161a22 100%);
+      --hero-border: #f59e0b;
+      --tank-fill: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      --tank-new: repeating-linear-gradient(45deg, rgba(34, 197, 94, 0.38), rgba(34, 197, 94, 0.38) 8px, rgba(34, 197, 94, 0.2) 8px, rgba(34, 197, 94, 0.2) 16px);
+      --bar-color: #f59e0b;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --header-bg: rgba(15, 17, 21, 0.92);
+      --nav-bg: rgba(23, 27, 34, 0.96);
+    }
+
+    [data-theme="light"] {
+      --bg: #f2f4f8;
+      --surface: #ffffff;
+      --surface-2: #eef1f6;
+      --surface-3: #e2e7f0;
+      --border: #d4dce7;
+      --border-w: 1px;
+      --text: #111827;
+      --muted: #5a6577;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.13);
+      --accent-text: #ffffff;
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --blue: #0284c7;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --hero-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      --hero-border: #d97706;
+      --tank-fill: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      --tank-new: repeating-linear-gradient(45deg, rgba(21, 128, 61, 0.35), rgba(21, 128, 61, 0.35) 8px, rgba(21, 128, 61, 0.16) 8px, rgba(21, 128, 61, 0.16) 16px);
+      --bar-color: #d97706;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --header-bg: rgba(242, 244, 248, 0.94);
+      --nav-bg: rgba(255, 255, 255, 0.97);
+    }
+
+    [data-theme="paliwo"] {
+      --bg: #fccf04;
+      --surface: #ffe047;
+      --surface-2: #fff2a6;
+      --surface-3: #f7c300;
+      --border: #111111;
+      --border-w: 2px;
+      --text: #0d0d0d;
+      --muted: #3b3000;
+      --accent: #111111;
+      --accent-soft: rgba(17, 17, 17, 0.12);
+      --accent-text: #fccf04;
+      --green: #0b6623;
+      --green-soft: rgba(11, 102, 35, 0.16);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.15);
+      --blue: #1d4ed8;
+      --shadow: 3px 3px 0px #111111;
+      --hero-bg: #111111;
+      --hero-border: #111111;
+      --tank-fill: linear-gradient(180deg, #262626 0%, #0a0a0a 100%);
+      --tank-new: repeating-linear-gradient(45deg, rgba(11, 102, 35, 0.45), rgba(11, 102, 35, 0.45) 8px, rgba(11, 102, 35, 0.2) 8px, rgba(11, 102, 35, 0.2) 16px);
+      --bar-color: #111111;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(252, 207, 4, 0.96);
+      --nav-bg: #111111;
+    }
+
+    /* ========= RESET & BASE ========= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ========= HEADER ========= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border-w) solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #111111;
+      background: #fccf04;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .theme-pills {
+      display: flex;
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-pill {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* ========= MAIN CONTENT ========= */
+    main {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========= CARDS & CONTROLS ========= */
+    .card {
+      background: var(--surface);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .row-price {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 8px;
+    }
+
+    /* ========= SEGMENTED BUTTONS / CHIPS ========= */
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+      gap: 6px;
+    }
+
+    .chip-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .chip small {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row strong {
+      font-size: 14px;
+      display: block;
+    }
+    .toggle-row span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      border: var(--border-w) solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.18s ease;
+    }
+    .switch.on {
+      background: var(--accent);
+    }
+    .switch.on::after {
+      transform: translateX(20px);
+      background: var(--accent-text);
+    }
+
+    /* ========= RESULT HERO BOX ========= */
+    .hero-card {
+      background: var(--hero-bg);
+      border: 2px solid var(--hero-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="paliwo"] .hero-card {
+      color: #fccf04;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="paliwo"] .hero-card .hero-label,
+    [data-theme="paliwo"] .hero-card .stat-lbl {
+      color: #e5d27a;
+    }
+    [data-theme="paliwo"] .hero-card .stat-box {
+      background: #1d1d1d;
+      border-color: #3a3a3a;
+      color: #ffffff;
+    }
+    [data-theme="paliwo"] .hero-card .hero-sub {
+      color: #f3e294;
+    }
+    [data-theme="paliwo"] .hero-card .btn-hero-sec {
+      background: #242424;
+      color: #fccf04;
+      border-color: #fccf04;
+    }
+    [data-theme="paliwo"] .hero-card .btn-hero-pri {
+      background: #fccf04;
+      color: #111111;
+      border-color: #fccf04;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .hero-amount {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    /* ========= BUTTONS ========= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: var(--border-w) solid var(--border);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12.5px;
+      width: auto;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* ========= TANK GAUGE (PALIWOMAT) ========= */
+    .tank-wrap {
+      margin: 8px 0 12px;
+    }
+
+    .tank-bar-outer {
+      position: relative;
+      height: 36px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .tank-current {
+      height: 100%;
+      background: var(--tank-fill);
+      transition: width 0.2s ease;
+    }
+
+    .tank-tofill {
+      height: 100%;
+      background: var(--tank-new);
+      border-left: 2px dashed var(--green);
+      transition: width 0.2s ease;
+    }
+
+    .tank-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 2px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 28px;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+
+    .gauge-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ========= PASSENGERS STEPPER ========= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stepper button {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: var(--border-w) solid var(--border);
+      background: var(--surface-2);
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .stepper .step-val {
+      flex: 1;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 900;
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+    }
+
+    /* ========= RECEIPTS & CHART ========= */
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0;
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+
+    .period-nav button {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: var(--border-w) solid var(--border);
+      background: var(--surface);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .period-label {
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chart-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: var(--border-w) solid var(--border);
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 115px;
+      padding: 18px 2px 0;
+    }
+
+    .chart-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .chart-val {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 28px;
+      background: var(--bar-color);
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.25s ease;
+    }
+
+    .chart-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .receipt-item, .car-item {
+      background: var(--surface-2);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .receipt-top, .car-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="paliwo"] .badge {
+      background: #111111;
+      color: #fccf04;
+    }
+
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-weight: 600;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 9px;
+      justify-content: flex-end;
+    }
+
+    /* ========= THEME PREVIEW CARDS (GARAZ) ========= */
+    .theme-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-card.t-dark { background: #171b22; color: #f3f5f8; border-color: #2e3646; }
+    .theme-card.t-light { background: #ffffff; color: #111827; border-color: #cbd5e1; }
+    .theme-card.t-paliwo { background: #fccf04; color: #111111; border-color: #111111; }
+
+    .theme-card.active {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ========= BOTTOM NAVIGATION ========= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      border-top: var(--border-w) solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    [data-theme="paliwo"] .nav-btn {
+      color: #a89f72;
+    }
+    [data-theme="paliwo"] .nav-btn.active {
+      background: #fccf04;
+      color: #111111;
+    }
+
+    /* ========= SHARE MODAL (BOTTOM SHEET) ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.18s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(25px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: var(--border-w) solid var(--border);
+      background: var(--surface-2);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .share-preview {
+      width: 100%;
+      min-height: 145px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #0b2615;
+      border-color: #169c49;
+    }
+
+    .btn-sms {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+
+    /* ========= TOAST ========= */
+    .toast {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #111111;
+      color: #fccf04;
+      border: 2px solid #fccf04;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Paliwo" class="brand-icon" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">PALIWO</div>
+          <div class="brand-sub">Trasa • Paliwomat • Paragony</div>
+        </div>
+      </div>
+      <div class="theme-pills" role="group" aria-label="Wybór motywu">
+        <button class="theme-pill" data-set-theme="dark" title="Motyw ciemny">🌙</button>
+        <button class="theme-pill" data-set-theme="light" title="Motyw jasny">☀️</button>
+        <button class="theme-pill" data-set-theme="paliwo" title="Motyw Paliwo (ikona)">⛽</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== TAB 1: TRASA ==================== -->
+      <section id="tab-trasa" class="tab-view active">
+        <div class="hero-card">
+          <div class="hero-label">Szacowany koszt przejazdu</div>
+          <div class="hero-amount" id="t-total-cost">0,00 PLN</div>
+          <div class="hero-sub" id="t-hero-sub">Dystans: 100 km • Spalanie: 6,9 L/100 km</div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-lbl">Koszt za 100 km</div>
+              <div class="stat-val" id="t-cost-100">0,00 PLN</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Paliwo do spalenia</div>
+              <div class="stat-val" id="t-liters">0,00 L</div>
+            </div>
+            <div class="stat-box" id="t-per-person-box" style="display:none; grid-column: span 2;">
+              <div class="stat-lbl">Składka na 1 osobę (<span id="t-pass-label">2</span> os.)</div>
+              <div class="stat-val" id="t-cost-person">0,00 PLN</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <button class="btn btn-primary btn-hero-pri" id="btn-share-trasa">
+              📤 Udostępnij wyliczenie (Messenger / WhatsApp / SMS)
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🚗 Pojazd i spalanie</span>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('garaz')">+ Garaż</button>
+          </div>
+
+          <div class="field">
+            <label for="t-car">Wybierz samochód</label>
+            <select id="t-car"></select>
+          </div>
+
+          <div class="field" id="t-cycles-wrap">
+            <label>Cykl jazdy (przypisany do silnika)</label>
+            <div class="chip-group" id="t-cycles">
+              <button class="chip" data-cycle="trasa">Trasa<small id="c-val-trasa">-</small></button>
+              <button class="chip" data-cycle="miasto">Miasto<small id="c-val-miasto">-</small></button>
+              <button class="chip active" data-cycle="mieszany">Mieszany<small id="c-val-mieszany">-</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="t-consumption">
+              <span>Spalanie (L / 100 km)</span>
+              <span id="t-engine-badge" style="color: var(--accent);"></span>
+            </label>
+            <input type="number" id="t-consumption" step="0.1" min="0" inputmode="decimal" placeholder="np. 6.8" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🛣️ Dystans, paliwo i pasażerowie</div>
+
+          <div class="field">
+            <label for="t-distance">Dystans do przejechania / przejechany (km)</label>
+            <input type="number" id="t-distance" step="1" min="0" inputmode="decimal" value="100" />
+          </div>
+
+          <div class="field">
+            <div class="toggle-row" id="t-roundtrip-toggle">
+              <div>
+                <strong>W obie strony (×2)</strong>
+                <span>Podwaja dystans (tam i z powrotem)</span>
+              </div>
+              <div class="switch" id="t-roundtrip-sw"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Rodzaj paliwa</label>
+            <div class="chip-group-4" id="t-fuel-group">
+              <button class="chip active" data-fuel="ON">ON</button>
+              <button class="chip" data-fuel="PB">Benzyna</button>
+              <button class="chip" data-fuel="LPG">LPG</button>
+              <button class="chip" data-fuel="INNE">Inne</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="t-price">Cena za 1 litr i waluta</label>
+            <div class="row-price">
+              <input type="number" id="t-price" step="0.01" min="0" inputmode="decimal" placeholder="6.00" />
+              <select id="t-currency">
+                <option value="PLN">PLN</option>
+                <option value="EUR">EUR</option>
+                <option value="CZK">CZK</option>
+                <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Podział kosztu (liczba osób w aucie)</label>
+            <div class="stepper">
+              <button type="button" id="t-pass-minus">−</button>
+              <div class="step-val" id="t-pass-val">1 osoba</div>
+              <button type="button" id="t-pass-plus">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PALIWOMAT ==================== -->
+      <section id="tab-paliwomat" class="tab-view">
+        <div class="hero-card">
+          <div class="hero-label">Bezpieczna kwota na paliwomat (żeby nie przelać)</div>
+          <div class="hero-amount" id="p-safe-cost">0,00 PLN</div>
+          <div class="hero-sub" id="p-safe-sub">Wlejesz ok. 0,0 L • Zapas w baku (bufor): 3,0 L</div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-lbl">Maksimum na styk</div>
+              <div class="stat-val" id="p-max-cost">0,00 PLN</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Wolne miejsce w baku</div>
+              <div class="stat-val" id="p-free-liters">0,0 L</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary btn-hero-pri" id="btn-paliwomat-to-receipt">
+              🧾 Zapisz paragon
+            </button>
+            <button class="btn btn-secondary btn-hero-sec" id="btn-share-paliwomat">
+              📤 Udostępnij
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>⛽ Zbiornik i aktualny stan paliwa</span>
+            <span id="p-eff-cap-badge" style="color: var(--accent);">60 L</span>
+          </div>
+
+          <div class="row-2" style="margin-bottom: 10px;">
+            <div class="field" style="margin:0;">
+              <label for="p-car">Samochód z garażu</label>
+              <select id="p-car"></select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="p-tank">Pojemność baku (L)</label>
+              <input type="number" id="p-tank" step="1" min="5" max="1000" inputmode="decimal" value="65" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="toggle-row" id="p-lpg80-toggle">
+              <div>
+                <strong>Limit butli LPG (80%)</strong>
+                <span>Uwzględnia zawór bezpieczeństwa butli</span>
+              </div>
+              <div class="switch" id="p-lpg80-sw"></div>
+            </div>
+          </div>
+
+          <div class="tank-wrap">
+            <div class="tank-bar-outer">
+              <div class="tank-current" id="p-bar-current" style="width: 75%;"></div>
+              <div class="tank-tofill" id="p-bar-tofill" style="width: 20%;"></div>
+            </div>
+            <div class="tank-ticks">
+              <span>0</span><span>1/4</span><span>1/2</span><span>3/4</span><span>MAX</span>
+            </div>
+            <div class="gauge-legend">
+              <span>W baku: <strong id="p-cur-liters">48,8 L</strong> (<span id="p-pct-label">75%</span>)</span>
+              <span>Dolejesz: <strong id="p-fill-liters">13,3 L</strong></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Wskazówka na zegarze (kreski)</label>
+            <div class="chip-group-4" id="p-level-chips">
+              <button class="chip" data-pct="8">Rezerwa<small>~8%</small></button>
+              <button class="chip" data-pct="12.5">1/8<small>12,5%</small></button>
+              <button class="chip" data-pct="25">1/4<small>25%</small></button>
+              <button class="chip" data-pct="37.5">3/8<small>37,5%</small></button>
+              <button class="chip" data-pct="50">1/2<small>50%</small></button>
+              <button class="chip" data-pct="62.5">5/8<small>62,5%</small></button>
+              <button class="chip active" data-pct="75">3/4<small>75%</small></button>
+              <button class="chip" data-pct="87.5">7/8<small>87,5%</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-slider">
+              <span>Precyzyjne ustawienie wskazówki</span>
+              <strong id="p-slider-val">75%</strong>
+            </label>
+            <input type="range" id="p-slider" min="0" max="98" step="0.5" value="75" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🛡️ Cena paliwa, rabat i bufor bezpieczeństwa</div>
+
+          <div class="field">
+            <label>Paliwo</label>
+            <div class="chip-group-4" id="p-fuel-group">
+              <button class="chip active" data-fuel="ON">ON</button>
+              <button class="chip" data-fuel="PB">Benzyna</button>
+              <button class="chip" data-fuel="LPG">LPG</button>
+              <button class="chip" data-fuel="INNE">Inne</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-price">Cena za 1 litr (na pylonie)</label>
+            <div class="row-price">
+              <input type="number" id="p-price" step="0.01" min="0" inputmode="decimal" />
+              <select id="p-currency">
+                <option value="PLN">PLN</option>
+                <option value="EUR">EUR</option>
+                <option value="CZK">CZK</option>
+                <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-discount">
+              <span>Rabat za 1 litr (np. MOYA)</span>
+              <span id="p-eff-price-badge" style="color: var(--green); font-weight: 800;"></span>
+            </label>
+            <div class="row-price" style="grid-template-columns: 1fr auto;">
+              <input type="number" id="p-discount" step="0.01" min="0" inputmode="decimal" placeholder="np. 0.22" />
+              <button type="button" class="btn btn-secondary btn-sm" id="p-discount-clear" style="padding: 0 14px; font-size: 13px;">Zeruj</button>
+            </div>
+            <div class="chip-group" id="p-discount-chips" style="margin-top: 7px;">
+              <button type="button" class="chip active" data-disc="0">0,00</button>
+              <button type="button" class="chip" data-disc="0.10">-0,10</button>
+              <button type="button" class="chip" data-disc="0.22">-0,22</button>
+              <button type="button" class="chip" data-disc="0.30">-0,30</button>
+              <button type="button" class="chip" data-disc="0.40">-0,40</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Bufor bezpieczeństwa (odejmij litry przed odbiciem)</label>
+            <div class="chip-group" id="p-buffer-chips">
+              <button class="chip" data-buf="0">0 L</button>
+              <button class="chip" data-buf="2">-2 L</button>
+              <button class="chip active" data-buf="3">-3 L</button>
+              <button class="chip" data-buf="5">-5 L</button>
+              <button class="chip" data-buf="7">-7 L</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Zaokrąglaj bezpieczną kwotę w dół do</label>
+            <div class="chip-group-4" id="p-round-chips">
+              <button class="chip" data-round="0">Brak</button>
+              <button class="chip" data-round="1">1 zł</button>
+              <button class="chip active" data-round="5">5 zł</button>
+              <button class="chip" data-round="10">10 zł</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PARAGONY ==================== -->
+      <section id="tab-paragony" class="tab-view">
+        <div class="card">
+          <div class="card-title">
+            <span id="r-form-title">🧾 Dodaj paragon z tankowania</span>
+            <button class="btn btn-secondary btn-sm hidden" id="r-cancel-edit">Anuluj edycję</button>
+          </div>
+
+          <form id="receipt-form">
+            <input type="hidden" id="r-edit-id" value="" />
+            <div class="row-2" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="r-date">Data tankowania</label>
+                <input type="date" id="r-date" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="r-car">Samochód</label>
+                <select id="r-car"></select>
+              </div>
+            </div>
+
+            <div class="row-2" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="r-fuel">Paliwo</label>
+                <select id="r-fuel">
+                  <option value="ON">ON (Diesel)</option>
+                  <option value="PB">Benzyna</option>
+                  <option value="LPG">LPG</option>
+                  <option value="INNE">Inne</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="r-currency">Waluta</label>
+                <select id="r-currency">
+                  <option value="PLN">PLN</option>
+                  <option value="EUR">EUR</option>
+                  <option value="CZK">CZK</option>
+                  <option value="USD">USD</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-3" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="r-price">Cena / 1 L</label>
+                <input type="number" id="r-price" step="0.01" min="0" inputmode="decimal" placeholder="6.00" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="r-liters">Litry (L)</label>
+                <input type="number" id="r-liters" step="0.01" min="0" inputmode="decimal" placeholder="40.00" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="r-total">Kwota razem</label>
+                <input type="number" id="r-total" step="0.01" min="0" inputmode="decimal" placeholder="240.00" required />
+              </div>
+            </div>
+            <div class="hint-text" style="margin: -4px 0 10px;">Wpisz dowolne 2 z 3 pól (Cena / Litry / Kwota) — trzecie policzy się samo.</div>
+
+            <div class="row-2" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="r-odometer">Stan licznika (km)</label>
+                <input type="number" id="r-odometer" step="1" min="0" inputmode="numeric" placeholder="np. 251550" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="r-note">Stacja / notatka</label>
+                <input type="text" id="r-note" placeholder="np. Orlen, paliwomat" />
+              </div>
+            </div>
+            <div class="hint-text" id="r-odo-preview" style="margin: -2px 0 12px;"></div>
+
+            <button type="submit" class="btn btn-primary" id="r-submit-btn">💾 Zapisz paragon</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📊 Podsumowanie wydatków</span>
+            <button class="btn btn-secondary btn-sm" id="btn-share-summary">📤 Udostępnij</button>
+          </div>
+
+          <div class="chip-group-4" id="r-period-chips">
+            <button class="chip" data-period="week">Tydzień</button>
+            <button class="chip active" data-period="month">Miesiąc</button>
+            <button class="chip" data-period="year">Rok</button>
+            <button class="chip" data-period="all">Wszystko</button>
+          </div>
+
+          <div class="period-nav" id="r-period-nav">
+            <button type="button" id="r-prev-period">◀</button>
+            <div class="period-label" id="r-period-label">Grudzień 2026</div>
+            <button type="button" id="r-next-period">▶</button>
+          </div>
+
+          <div class="field">
+            <select id="r-filter-car"></select>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="stat-box">
+              <div class="stat-lbl">Wydano razem</div>
+              <div class="stat-val" id="s-spent">0,00 PLN</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Zatankowano</div>
+              <div class="stat-val" id="s-liters">0,0 L</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Średnia cena / L</div>
+              <div class="stat-val" id="s-avg-price">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Przejechane km</div>
+              <div class="stat-val" id="s-km">0 km</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Realne spalanie</div>
+              <div class="stat-val" id="s-real-cons">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-lbl">Realny koszt 100 km</div>
+              <div class="stat-val" id="s-real-100">—</div>
+            </div>
+          </div>
+
+          <div class="chart-box" id="r-chart-box">
+            <div class="card-title" style="margin-bottom: 4px;">
+              <span id="r-chart-title">Wykres wydatków</span>
+              <span id="r-count-badge">0 tankowań</span>
+            </div>
+            <div class="chart-bars" id="r-chart-bars"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🗂️ Lista paragonów w wybranym okresie</div>
+          <div id="receipt-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: GARAŻ ==================== -->
+      <section id="tab-garaz" class="tab-view">
+        <div class="card">
+          <div class="card-title">🎨 Motyw kolorystyczny aplikacji</div>
+          <div class="theme-cards">
+            <button class="theme-card t-dark" data-set-theme="dark">
+              <span style="font-size:20px;">🌙</span>
+              <span>Ciemny</span>
+            </button>
+            <button class="theme-card t-light" data-set-theme="light">
+              <span style="font-size:20px;">☀️</span>
+              <span>Jasny</span>
+            </button>
+            <button class="theme-card t-paliwo" data-set-theme="paliwo">
+              <span style="font-size:20px;">⛽</span>
+              <span>Paliwo (Ikona)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="g-form-title">➕ Dodaj samochód do garażu</span>
+            <button class="btn btn-secondary btn-sm hidden" id="g-cancel-edit">Anuluj</button>
+          </div>
+
+          <form id="car-form">
+            <input type="hidden" id="g-edit-id" value="" />
+            <div class="row-2" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="g-name">Nazwa pojazdu</label>
+                <input type="text" id="g-name" placeholder="np. Nissan X-Trail" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="g-engine">Silnik / pojemność</label>
+                <input type="text" id="g-engine" placeholder="np. 2.0 dCi 150 KM" />
+              </div>
+            </div>
+
+            <div class="row-2" style="margin-bottom: 10px;">
+              <div class="field" style="margin:0;">
+                <label for="g-fuel">Domyślne paliwo</label>
+                <select id="g-fuel">
+                  <option value="ON">ON (Diesel)</option>
+                  <option value="PB">Benzyna</option>
+                  <option value="LPG">LPG</option>
+                  <option value="INNE">Inne</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="g-tank">Pojemność baku (L)</label>
+                <input type="number" id="g-tank" step="1" min="5" max="1000" inputmode="decimal" placeholder="65" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="toggle-row" id="g-lpg80-toggle">
+                <div>
+                  <strong>Zbiornik LPG (limit 80%)</strong>
+                  <span>Automatycznie włączy limit w Paliwomacie</span>
+                </div>
+                <div class="switch" id="g-lpg80-sw"></div>
+              </div>
+            </div>
+
+            <div class="row-3" style="margin-bottom: 12px;">
+              <div class="field" style="margin:0;">
+                <label for="g-trasa">Trasa (L/100)</label>
+                <input type="number" id="g-trasa" step="0.1" min="0" inputmode="decimal" placeholder="6.2" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="g-miasto">Miasto (L/100)</label>
+                <input type="number" id="g-miasto" step="0.1" min="0" inputmode="decimal" placeholder="8.5" required />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="g-mieszany">Mieszany</label>
+                <input type="number" id="g-mieszany" step="0.1" min="0" inputmode="decimal" placeholder="7.2" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="g-submit-btn">🚗 Zapisz pojazd</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🚘 Twoje pojazdy</div>
+          <div id="car-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💾 Kopia zapasowa i eksport</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn btn-secondary" id="btn-export-json">⬇️ Kopia JSON</button>
+            <button type="button" class="btn btn-secondary" id="btn-import-json">⬆️ Wgraj JSON</button>
+          </div>
+          <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn btn-secondary" id="btn-export-csv">📄 Eksport paragonów do CSV (Excel)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-tab="trasa">
+          <span class="nav-ico">🛣️</span>
+          <span>Trasa</span>
+        </button>
+        <button class="nav-btn" data-tab="paliwomat">
+          <span class="nav-ico">⛽</span>
+          <span>Paliwomat</span>
+        </button>
+        <button class="nav-btn" data-tab="paragony">
+          <span class="nav-ico">🧾</span>
+          <span>Paragony</span>
+        </button>
+        <button class="nav-btn" data-tab="garaz">
+          <span class="nav-ico">🚗</span>
+          <span>Garaż</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-backdrop" id="share-modal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>📤 Udostępnij wyliczenie</h3>
+        <button type="button" class="close-btn" id="share-close">✕</button>
+      </div>
+      <textarea id="share-text" class="share-preview"></textarea>
+      <div style="margin-bottom: 8px;">
+        <button type="button" class="btn btn-primary" id="share-native">
+          📱 Wyślij przez Messenger / inne aplikacje
+        </button>
+      </div>
+      <div class="share-grid">
+        <button type="button" class="btn btn-wa" id="share-wa">💬 WhatsApp</button>
+        <button type="button" class="btn btn-sms" id="share-sms">✉️ SMS</button>
+      </div>
+      <div style="margin-top: 8px;">
+        <button type="button" class="btn btn-secondary" id="share-copy">📋 Kopiuj treść do schowka</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Gotowe!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'paliwo_app_state_v2';
+      const FUEL_NAMES = { ON: 'ON (Diesel)', PB: 'Benzyna', LPG: 'LPG', INNE: 'Inne paliwo' };
+      const CYCLE_NAMES = { trasa: 'Trasa', miasto: 'Miasto', mieszany: 'Mieszany' };
+      const MONTHS_PL = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+      const MONTHS_SHORT = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
+      const DAYS_SHORT = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'];
+
+      const defaultState = {
+        theme: 'paliwo',
+        currency: 'PLN',
+        prices: { ON: 6.00, PB: 6.10, LPG: 2.95, INNE: 6.00 },
+        cars: [
+          {
+            id: 'car_default_1',
+            name: 'Moje Auto',
+            engine: '2.0 Diesel',
+            fuel: 'ON',
+            tank: 65,
+            lpg80: false,
+            trasa: 6.0,
+            miasto: 8.2,
+            mieszany: 6.9
+          }
+        ],
+        receipts: [],
+        trasa: {
+          carId: 'car_default_1',
+          cycle: 'mieszany',
+          consumption: 6.9,
+          distance: 100,
+          roundTrip: false,
+          fuel: 'ON',
+          passengers: 1
+        },
+        paliwomat: {
+          carId: 'car_default_1',
+          tank: 65,
+          lpg80: false,
+          pct: 75,
+          fuel: 'ON',
+          discount: 0,
+          buffer: 3,
+          roundStep: 5
+        }
+      };
+
+      let state = loadState();
+      let activePeriod = 'month';
+      let periodOffset = 0; // 0 = current week/month/year
+      let filterCarId = 'ALL';
+      let lastReceiptEditedFields = [];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...parsed,
+            prices: { ...defaultState.prices, ...(parsed.prices || {}) },
+            trasa: { ...defaultState.trasa, ...(parsed.trasa || {}) },
+            paliwomat: { ...defaultState.paliwomat, ...(parsed.paliwomat || {}) },
+            cars: Array.isArray(parsed.cars) ? parsed.cars : defaultState.cars,
+            receipts: Array.isArray(parsed.receipts) ? parsed.receipts : []
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('Storage save error', e);
+        }
+      }
+
+      const $ = (id) => document.getElementById(id);
+
+      function fmtNum(val, dec = 2) {
+        if (!isFinite(val)) return '0';
+        return Number(val).toLocaleString('pl-PL', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function fmtMoney(val, cur = state.currency) {
+        return fmtNum(val, 2) + ' ' + cur;
+      }
+
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      /* ========= THEME HANDLING ========= */
+      function applyTheme(theme) {
+        if (!['dark', 'light', 'paliwo'].includes(theme)) theme = 'paliwo';
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        const colors = { dark: '#0f1115', light: '#f2f4f8', paliwo: '#fccf04' };
+        const meta = $('metaThemeColor');
+        if (meta) meta.setAttribute('content', colors[theme]);
+
+        document.querySelectorAll('[data-set-theme]').forEach((el) => {
+          el.classList.toggle('active', el.dataset.setTheme === theme);
+        });
+        saveState();
+      }
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.setTheme);
+          const names = { dark: 'Ciemny', light: 'Jasny', paliwo: 'Paliwo (Ikona)' };
+          showToast('Motyw: ' + names[btn.dataset.setTheme]);
+        });
+      });
+
+      /* ========= TABS ========= */
+      window.switchTab = function (tabName) {
+        document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+        const view = $('tab-' + tabName);
+        if (view) view.classList.add('active');
+        const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* ========= POPULATE CAR SELECTORS ========= */
+      function refreshCarSelects() {
+        const cars = state.cars;
+
+        // Trasa select
+        const tSel = $('t-car');
+        tSel.innerHTML = `<option value="CUSTOM">✏️ Własne spalanie (na sucho)</option>` +
+          cars.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}${c.engine ? ' (' + escapeHtml(c.engine) + ')' : ''}</option>`).join('');
+        if (cars.some((c) => c.id === state.trasa.carId)) {
+          tSel.value = state.trasa.carId;
+        } else {
+          tSel.value = 'CUSTOM';
+          state.trasa.carId = 'CUSTOM';
+        }
+
+        // Paliwomat select
+        const pSel = $('p-car');
+        pSel.innerHTML = `<option value="CUSTOM">✏️ Własny bak</option>` +
+          cars.map((c) => `<option value="${c.id}">${escapeHtml(c.name)} (${c.tank} L)</option>`).join('');
+        if (cars.some((c) => c.id === state.paliwomat.carId)) {
+          pSel.value = state.paliwomat.carId;
+        } else {
+          pSel.value = 'CUSTOM';
+          state.paliwomat.carId = 'CUSTOM';
+        }
+
+        // Receipt form car select
+        const rSel = $('r-car');
+        const prevR = rSel.value;
+        rSel.innerHTML = cars.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('') +
+          `<option value="OTHER">Inne auto</option>`;
+        if (prevR && [...rSel.options].some((o) => o.value === prevR)) {
+          rSel.value = prevR;
+        } else if (cars.length) {
+          rSel.value = cars[0].id;
+        }
+
+        // Receipt filter car select
+        const rfSel = $('r-filter-car');
+        rfSel.innerHTML = `<option value="ALL">🚗 Wszystkie samochody</option>` +
+          cars.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('') +
+          `<option value="OTHER">Inne auto</option>`;
+        rfSel.value = [...rfSel.options].some((o) => o.value === filterCarId) ? filterCarId : 'ALL';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function getCarById(id) {
+        return state.cars.find((c) => c.id === id) || null;
+      }
+
+      /* ========= TAB 1: TRASA LOGIC ========= */
+      function syncTrasaUI() {
+        const car = getCarById(state.trasa.carId);
+        const cyclesWrap = $('t-cycles-wrap');
+        const engineBadge = $('t-engine-badge');
+
+        if (car) {
+          cyclesWrap.classList.remove('hidden');
+          $('c-val-trasa').textContent = fmtNum(car.trasa, 1) + ' L';
+          $('c-val-miasto').textContent = fmtNum(car.miasto, 1) + ' L';
+          $('c-val-mieszany').textContent = fmtNum(car.mieszany, 1) + ' L';
+          engineBadge.textContent = car.engine || '';
+        } else {
+          cyclesWrap.classList.add('hidden');
+          engineBadge.textContent = 'tryb ręczny';
+        }
+
+        document.querySelectorAll('#t-cycles .chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.cycle === state.trasa.cycle);
+        });
+        document.querySelectorAll('#t-fuel-group .chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.fuel === state.trasa.fuel);
+        });
+
+        $('t-consumption').value = state.trasa.consumption;
+        $('t-distance').value = state.trasa.distance;
+        $('t-roundtrip-sw').classList.toggle('on', !!state.trasa.roundTrip);
+        $('t-price').value = state.prices[state.trasa.fuel] ?? 6.00;
+        $('t-currency').value = state.currency;
+
+        const p = Math.max(1, parseInt(state.trasa.passengers, 10) || 1);
+        $('t-pass-val').textContent = p === 1 ? '1 osoba' : (p < 5 ? `${p} osoby` : `${p} osób`);
+
+        calcTrasa();
+      }
+
+      function calcTrasa() {
+        const baseDist = Math.max(0, parseFloat($('t-distance').value) || 0);
+        const totalDist = state.trasa.roundTrip ? baseDist * 2 : baseDist;
+        const cons = Math.max(0, parseFloat($('t-consumption').value) || 0);
+        const price = Math.max(0, parseFloat($('t-price').value) || 0);
+        const cur = state.currency;
+        const pass = Math.max(1, parseInt(state.trasa.passengers, 10) || 1);
+
+        const liters = (totalDist * cons) / 100;
+        const totalCost = liters * price;
+        const cost100 = cons * price;
+        const perPerson = totalCost / pass;
+
+        $('t-total-cost').textContent = fmtMoney(totalCost, cur);
+        $('t-hero-sub').textContent = `Dystans: ${fmtNum(totalDist, totalDist % 1 ? 1 : 0)} km${state.trasa.roundTrip ? ' (tam i z powrotem)' : ''} • Spalanie: ${fmtNum(cons, 1)} L/100 km`;
+        $('t-cost-100').textContent = fmtMoney(cost100, cur);
+        $('t-liters').textContent = fmtNum(liters, 2) + ' L';
+
+        const ppBox = $('t-per-person-box');
+        if (pass > 1) {
+          ppBox.style.display = 'block';
+          $('t-pass-label').textContent = pass;
+          $('t-cost-person').textContent = fmtMoney(perPerson, cur);
+        } else {
+          ppBox.style.display = 'none';
+        }
+
+        return { baseDist, totalDist, cons, price, cur, pass, liters, totalCost, cost100, perPerson };
+      }
+
+      $('t-car').addEventListener('change', (e) => {
+        state.trasa.carId = e.target.value;
+        const car = getCarById(state.trasa.carId);
+        if (car) {
+          state.trasa.fuel = car.fuel || 'ON';
+          state.trasa.consumption = car[state.trasa.cycle] ?? car.mieszany;
+        }
+        saveState();
+        syncTrasaUI();
+      });
+
+      document.querySelectorAll('#t-cycles .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.trasa.cycle = btn.dataset.cycle;
+          const car = getCarById(state.trasa.carId);
+          if (car) {
+            state.trasa.consumption = car[state.trasa.cycle];
+          }
+          saveState();
+          syncTrasaUI();
+        });
+      });
+
+      $('t-consumption').addEventListener('input', (e) => {
+        state.trasa.consumption = parseFloat(e.target.value) || 0;
+        saveState();
+        calcTrasa();
+      });
+
+      $('t-distance').addEventListener('input', (e) => {
+        state.trasa.distance = parseFloat(e.target.value) || 0;
+        saveState();
+        calcTrasa();
+      });
+
+      $('t-roundtrip-toggle').addEventListener('click', () => {
+        state.trasa.roundTrip = !state.trasa.roundTrip;
+        $('t-roundtrip-sw').classList.toggle('on', state.trasa.roundTrip);
+        saveState();
+        calcTrasa();
+      });
+
+      document.querySelectorAll('#t-fuel-group .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.trasa.fuel = btn.dataset.fuel;
+          $('t-price').value = state.prices[state.trasa.fuel] ?? 6.00;
+          saveState();
+          syncTrasaUI();
+        });
+      });
+
+      $('t-price').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val)) {
+          state.prices[state.trasa.fuel] = val;
+          if (state.paliwomat.fuel === state.trasa.fuel) {
+            $('p-price').value = val;
+            calcPaliwomat();
+          }
+          saveState();
+        }
+        calcTrasa();
+      });
+
+      $('t-currency').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        $('p-currency').value = state.currency;
+        $('r-currency').value = state.currency;
+        saveState();
+        calcTrasa();
+        calcPaliwomat();
+        renderReceipts();
+      });
+
+      $('t-pass-minus').addEventListener('click', () => {
+        state.trasa.passengers = Math.max(1, (state.trasa.passengers || 1) - 1);
+        saveState();
+        syncTrasaUI();
+      });
+
+      $('t-pass-plus').addEventListener('click', () => {
+        state.trasa.passengers = Math.min(20, (state.trasa.passengers || 1) + 1);
+        saveState();
+        syncTrasaUI();
+      });
+
+      $('btn-share-trasa').addEventListener('click', () => {
+        const d = calcTrasa();
+        const car = getCarById(state.trasa.carId);
+        const carLine = car
+          ? `🚗 Auto: ${car.name}${car.engine ? ' (' + car.engine + ')' : ''} [${CYCLE_NAMES[state.trasa.cycle]}]`
+          : `🚗 Tryb własny`;
+        const lines = [
+          `⛽ PALIWO — Wyliczenie kosztów trasy`,
+          carLine,
+          `🛣️ Dystans: ${fmtNum(d.totalDist, d.totalDist % 1 ? 1 : 0)} km${state.trasa.roundTrip ? ' (w obie strony ×2)' : ''}`,
+          `🔥 Paliwo: ${FUEL_NAMES[state.trasa.fuel]} • ${fmtNum(d.price, 2)} ${d.cur}/L`,
+          `📊 Spalanie: ${fmtNum(d.cons, 1)} L/100 km (razem ok. ${fmtNum(d.liters, 2)} L)`,
+          `💰 Koszt całkowity: ${fmtMoney(d.totalCost, d.cur)}`,
+          `📌 Koszt za 100 km: ${fmtMoney(d.cost100, d.cur)}`
+        ];
+        if (d.pass > 1) {
+          lines.push(`👥 Podział na ${d.pass} os.: ${fmtMoney(d.perPerson, d.cur)} / osoba`);
+        }
+        openShareModal(lines.join('\n'));
+      });
+
+      /* ========= TAB 2: PALIWOMAT LOGIC ========= */
+      function syncPaliwomatUI() {
+        $('p-tank').value = state.paliwomat.tank;
+        $('p-lpg80-sw').classList.toggle('on', !!state.paliwomat.lpg80);
+        $('p-slider').value = state.paliwomat.pct;
+        $('p-slider-val').textContent = fmtNum(state.paliwomat.pct, state.paliwomat.pct % 1 ? 1 : 0) + '%';
+        $('p-price').value = state.prices[state.paliwomat.fuel] ?? 6.00;
+        $('p-currency').value = state.currency;
+        const discVal = Math.max(0, parseFloat(state.paliwomat.discount) || 0);
+        $('p-discount').value = discVal > 0 ? discVal.toFixed(2) : '';
+
+        document.querySelectorAll('#p-discount-chips .chip').forEach((c) => {
+          c.classList.toggle('active', Math.abs(parseFloat(c.dataset.disc) - discVal) < 0.001);
+        });
+
+        document.querySelectorAll('#p-level-chips .chip').forEach((c) => {
+          c.classList.toggle('active', Math.abs(parseFloat(c.dataset.pct) - state.paliwomat.pct) < 0.25);
+        });
+        document.querySelectorAll('#p-fuel-group .chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.fuel === state.paliwomat.fuel);
+        });
+        document.querySelectorAll('#p-buffer-chips .chip').forEach((c) => {
+          c.classList.toggle('active', parseFloat(c.dataset.buf) === state.paliwomat.buffer);
+        });
+        document.querySelectorAll('#p-round-chips .chip').forEach((c) => {
+          c.classList.toggle('active', parseFloat(c.dataset.round) === state.paliwomat.roundStep);
+        });
+
+        calcPaliwomat();
+      }
+
+      function calcPaliwomat() {
+        const rawTank = Math.max(1, parseFloat($('p-tank').value) || 60);
+        const effectiveTank = state.paliwomat.lpg80 ? rawTank * 0.8 : rawTank;
+        const pct = Math.min(100, Math.max(0, parseFloat(state.paliwomat.pct) || 0));
+        const basePrice = Math.max(0, parseFloat($('p-price').value) || 0);
+        const discount = Math.max(0, parseFloat($('p-discount').value) || 0);
+        const effectivePrice = Math.max(0, basePrice - discount);
+        const cur = state.currency;
+        const bufferL = Math.max(0, parseFloat(state.paliwomat.buffer) || 0);
+        const roundStep = parseFloat(state.paliwomat.roundStep) || 0;
+
+        const currentL = effectiveTank * (pct / 100);
+        const freeL = Math.max(0, effectiveTank - currentL);
+        const maxCost = freeL * effectivePrice;
+
+        const safeLBeforeRound = Math.max(0, freeL - bufferL);
+        let safeCost = safeLBeforeRound * effectivePrice;
+        if (roundStep > 0 && safeCost > 0) {
+          safeCost = Math.floor(safeCost / roundStep) * roundStep;
+        }
+        const safeLiters = effectivePrice > 0 ? safeCost / effectivePrice : safeLBeforeRound;
+        const savings = Math.min(basePrice, discount) * safeLiters;
+
+        $('p-eff-cap-badge').textContent = state.paliwomat.lpg80
+          ? `${fmtNum(effectiveTank, 1)} L (80% z ${rawTank} L)`
+          : `${fmtNum(rawTank, 0)} L`;
+
+        const effBadge = $('p-eff-price-badge');
+        if (discount > 0 && basePrice > 0) {
+          effBadge.textContent = `Po rabacie: ${fmtNum(effectivePrice, 2)} ${cur}/L`;
+        } else {
+          effBadge.textContent = '';
+        }
+
+        $('p-safe-cost').textContent = fmtMoney(safeCost, cur);
+        const discSub = discount > 0
+          ? ` (po ${fmtNum(effectivePrice, 2)} ${cur}/L, rabat -${fmtNum(discount, 2)} • oszczędzasz ${fmtMoney(savings, cur)})`
+          : '';
+        $('p-safe-sub').textContent = `Wlejesz ok. ${fmtNum(safeLiters, 1)} L${discSub} • Bufor: ${fmtNum(bufferL, 1)} L`;
+        $('p-max-cost').textContent = fmtMoney(maxCost, cur);
+        $('p-free-liters').textContent = fmtNum(freeL, 1) + ' L';
+
+        $('p-cur-liters').textContent = fmtNum(currentL, 1) + ' L';
+        $('p-pct-label').textContent = fmtNum(pct, pct % 1 ? 1 : 0) + '%';
+        $('p-fill-liters').textContent = fmtNum(safeLiters, 1) + ' L';
+
+        const fillPct = effectiveTank > 0 ? Math.min(100 - pct, (safeLiters / effectiveTank) * 100) : 0;
+        $('p-bar-current').style.width = pct + '%';
+        $('p-bar-tofill').style.width = Math.max(0, fillPct) + '%';
+
+        return { rawTank, effectiveTank, pct, basePrice, discount, price: effectivePrice, savings, cur, bufferL, currentL, freeL, maxCost, safeCost, safeLiters };
+      }
+
+      $('p-car').addEventListener('change', (e) => {
+        state.paliwomat.carId = e.target.value;
+        const car = getCarById(state.paliwomat.carId);
+        if (car) {
+          state.paliwomat.tank = car.tank;
+          state.paliwomat.fuel = car.fuel || 'ON';
+          state.paliwomat.lpg80 = !!car.lpg80 || car.fuel === 'LPG';
+        }
+        saveState();
+        syncPaliwomatUI();
+      });
+
+      $('p-tank').addEventListener('input', (e) => {
+        state.paliwomat.tank = parseFloat(e.target.value) || 0;
+        saveState();
+        calcPaliwomat();
+      });
+
+      $('p-lpg80-toggle').addEventListener('click', () => {
+        state.paliwomat.lpg80 = !state.paliwomat.lpg80;
+        $('p-lpg80-sw').classList.toggle('on', state.paliwomat.lpg80);
+        saveState();
+        calcPaliwomat();
+      });
+
+      document.querySelectorAll('#p-level-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paliwomat.pct = parseFloat(btn.dataset.pct);
+          saveState();
+          syncPaliwomatUI();
+        });
+      });
+
+      $('p-slider').addEventListener('input', (e) => {
+        state.paliwomat.pct = parseFloat(e.target.value);
+        $('p-slider-val').textContent = fmtNum(state.paliwomat.pct, state.paliwomat.pct % 1 ? 1 : 0) + '%';
+        document.querySelectorAll('#p-level-chips .chip').forEach((c) => {
+          c.classList.toggle('active', Math.abs(parseFloat(c.dataset.pct) - state.paliwomat.pct) < 0.25);
+        });
+        saveState();
+        calcPaliwomat();
+      });
+
+      document.querySelectorAll('#p-fuel-group .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paliwomat.fuel = btn.dataset.fuel;
+          if (state.paliwomat.fuel === 'LPG') state.paliwomat.lpg80 = true;
+          saveState();
+          syncPaliwomatUI();
+        });
+      });
+
+      $('p-price').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val)) {
+          state.prices[state.paliwomat.fuel] = val;
+          if (state.trasa.fuel === state.paliwomat.fuel) {
+            $('t-price').value = val;
+            calcTrasa();
+          }
+          saveState();
+        }
+        calcPaliwomat();
+      });
+
+      $('p-discount').addEventListener('input', (e) => {
+        const val = Math.max(0, parseFloat(e.target.value) || 0);
+        state.paliwomat.discount = val;
+        document.querySelectorAll('#p-discount-chips .chip').forEach((c) => {
+          c.classList.toggle('active', Math.abs(parseFloat(c.dataset.disc) - val) < 0.001);
+        });
+        saveState();
+        calcPaliwomat();
+      });
+
+      $('p-discount-clear').addEventListener('click', () => {
+        state.paliwomat.discount = 0;
+        $('p-discount').value = '';
+        document.querySelectorAll('#p-discount-chips .chip').forEach((c) => {
+          c.classList.toggle('active', parseFloat(c.dataset.disc) === 0);
+        });
+        saveState();
+        calcPaliwomat();
+      });
+
+      document.querySelectorAll('#p-discount-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseFloat(btn.dataset.disc) || 0;
+          state.paliwomat.discount = val;
+          $('p-discount').value = val > 0 ? val.toFixed(2) : '';
+          document.querySelectorAll('#p-discount-chips .chip').forEach((c) => {
+            c.classList.toggle('active', Math.abs(parseFloat(c.dataset.disc) - val) < 0.001);
+          });
+          saveState();
+          calcPaliwomat();
+        });
+      });
+
+      $('p-currency').addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        $('t-currency').value = state.currency;
+        $('r-currency').value = state.currency;
+        saveState();
+        calcPaliwomat();
+        calcTrasa();
+        renderReceipts();
+      });
+
+      document.querySelectorAll('#p-buffer-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paliwomat.buffer = parseFloat(btn.dataset.buf);
+          saveState();
+          syncPaliwomatUI();
+        });
+      });
+
+      document.querySelectorAll('#p-round-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paliwomat.roundStep = parseFloat(btn.dataset.round);
+          saveState();
+          syncPaliwomatUI();
+        });
+      });
+
+      $('btn-paliwomat-to-receipt').addEventListener('click', () => {
+        const d = calcPaliwomat();
+        resetReceiptForm();
+        if (state.paliwomat.carId !== 'CUSTOM' && getCarById(state.paliwomat.carId)) {
+          $('r-car').value = state.paliwomat.carId;
+        }
+        $('r-fuel').value = state.paliwomat.fuel;
+        $('r-currency').value = d.cur;
+        $('r-price').value = d.price.toFixed(2);
+        $('r-liters').value = d.safeLiters.toFixed(2);
+        $('r-total').value = d.safeCost.toFixed(2);
+        $('r-note').value = d.discount > 0
+          ? `Paliwomat (rabat -${fmtNum(d.discount, 2)} ${d.cur}/L)`
+          : 'Paliwomat';
+        updateOdometerPreview();
+        switchTab('paragony');
+        showToast('Przeniesiono kwotę z Paliwomatu — kliknij Zapisz');
+      });
+
+      $('btn-share-paliwomat').addEventListener('click', () => {
+        const d = calcPaliwomat();
+        const car = getCarById(state.paliwomat.carId);
+        const priceInfo = d.discount > 0
+          ? `${fmtNum(d.price, 2)} ${d.cur}/L (cena ${fmtNum(d.basePrice, 2)} − rabat ${fmtNum(d.discount, 2)})`
+          : `${fmtNum(d.price, 2)} ${d.cur}/L`;
+        const lines = [
+          `⛽ PALIWO — Kalkulator Paliwomatu`,
+          car ? `🚗 Auto: ${car.name} (bak ${fmtNum(d.effectiveTank, 0)} L)` : `🚗 Zbiornik: ${fmtNum(d.effectiveTank, 0)} L`,
+          `📊 Stan paliwa: ${fmtNum(d.pct, 0)}% (w baku ok. ${fmtNum(d.currentL, 1)} L)`,
+          `🔥 Paliwo: ${FUEL_NAMES[state.paliwomat.fuel]} • ${priceInfo}`,
+          `✅ Bezpieczna kwota: ${fmtMoney(d.safeCost, d.cur)} (ok. ${fmtNum(d.safeLiters, 1)} L, bufor -${fmtNum(d.bufferL, 1)} L)`
+        ];
+        if (d.discount > 0) {
+          lines.push(`💸 Oszczędność na rabacie: ok. ${fmtMoney(d.savings, d.cur)}`);
+        }
+        lines.push(`⚠️ Maksimum na styk: ${fmtMoney(d.maxCost, d.cur)} (wolne ${fmtNum(d.freeL, 1)} L)`);
+        openShareModal(lines.join('\n'));
+      });
+
+      /* ========= TAB 3: PARAGONY LOGIC ========= */
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getPrevOdometerForForm(carId, formDate, editId, currentVal) {
+        const candidates = state.receipts
+          .filter((r) => (r.carId || 'OTHER') === (carId || 'OTHER') && Number(r.odometer) > 0 && r.id !== editId)
+          .sort((a, b) => {
+            const d = (a.date || '').localeCompare(b.date || '');
+            if (d !== 0) return d;
+            if (Number(a.odometer) !== Number(b.odometer)) return Number(a.odometer) - Number(b.odometer);
+            return String(a.id).localeCompare(String(b.id));
+          });
+        if (!candidates.length) return null;
+
+        let prev = null;
+        for (const r of candidates) {
+          const cmp = (r.date || '').localeCompare(formDate || '9999-12-31');
+          if (cmp < 0) {
+            prev = r;
+          } else if (cmp === 0) {
+            if (!currentVal || Number(r.odometer) <= currentVal) {
+              prev = r;
+            }
+          }
+        }
+        return prev;
+      }
+
+      function getLatestOdometerForCar(carId) {
+        let maxOdo = 0;
+        state.receipts.forEach((r) => {
+          if ((r.carId || 'OTHER') === carId && Number(r.odometer) > maxOdo) {
+            maxOdo = Number(r.odometer);
+          }
+        });
+        return maxOdo;
+      }
+
+      function recalculateReceiptDistances() {
+        const byCar = {};
+        state.receipts.forEach((r) => {
+          const key = r.carId || 'OTHER';
+          if (!byCar[key]) byCar[key] = [];
+          byCar[key].push(r);
+        });
+
+        Object.values(byCar).forEach((carReceipts) => {
+          const withOdo = carReceipts
+            .filter((r) => Number(r.odometer) > 0)
+            .sort((a, b) => {
+              const d = (a.date || '').localeCompare(b.date || '');
+              if (d !== 0) return d;
+              if (Number(a.odometer) !== Number(b.odometer)) return Number(a.odometer) - Number(b.odometer);
+              return String(a.id).localeCompare(String(b.id));
+            });
+
+          let prevOdo = null;
+          withOdo.forEach((r) => {
+            const curOdo = Number(r.odometer);
+            if (prevOdo === null) {
+              r.km = 0;
+              r.isBaselineOdo = true;
+            } else {
+              const diff = curOdo - prevOdo;
+              r.km = diff > 0 ? Number(diff.toFixed(1)) : 0;
+              r.isBaselineOdo = false;
+            }
+            prevOdo = curOdo;
+          });
+        });
+
+        state.receipts.sort((a, b) => {
+          const d = (b.date || '').localeCompare(a.date || '');
+          if (d !== 0) return d;
+          return (Number(b.odometer) || 0) - (Number(a.odometer) || 0);
+        });
+      }
+
+      function updateOdometerPreview() {
+        const previewEl = $('r-odo-preview');
+        const odoInput = $('r-odometer');
+        if (!previewEl || !odoInput) return;
+
+        const carId = $('r-car').value;
+        const formDate = $('r-date').value || todayISO();
+        const editId = $('r-edit-id').value;
+        const enteredOdo = parseFloat(odoInput.value) || 0;
+        const liters = parseFloat($('r-liters').value) || 0;
+
+        const prevRec = getPrevOdometerForForm(carId, formDate, editId, enteredOdo);
+
+        if (prevRec) {
+          odoInput.placeholder = `ost. ${Math.round(prevRec.odometer)}`;
+        } else {
+          odoInput.placeholder = 'np. 251550';
+        }
+
+        previewEl.style.color = 'var(--muted)';
+
+        if (enteredOdo <= 0) {
+          if (prevRec) {
+            previewEl.textContent = `Ostatni zapisany stan licznika: ${fmtNum(prevRec.odometer, 0)} km (${prevRec.date})`;
+          } else {
+            previewEl.textContent = 'Wpisz aktualny stan licznika — od kolejnego tankowania dystans policzy się sam.';
+          }
+          return;
+        }
+
+        if (!prevRec) {
+          previewEl.textContent = `📌 Pierwszy zapis licznika (${fmtNum(enteredOdo, 0)} km) — punkt startowy dla kolejnych tankowań.`;
+          return;
+        }
+
+        const diff = enteredOdo - Number(prevRec.odometer);
+        if (diff > 0) {
+          previewEl.style.color = 'var(--green)';
+          const consPart = liters > 0 ? ` • Spalanie: ${fmtNum((liters / diff) * 100, 2)} L/100` : '';
+          previewEl.textContent = `✅ Przejechane od ost. (${fmtNum(prevRec.odometer, 0)} km): +${fmtNum(diff, 0)} km${consPart}`;
+        } else if (diff === 0) {
+          previewEl.textContent = `ℹ️ Taki sam stan jak ostatnio (${fmtNum(prevRec.odometer, 0)} km) — dystans: 0 km.`;
+        } else {
+          previewEl.style.color = 'var(--red)';
+          previewEl.textContent = `⚠️ Stan licznika (${fmtNum(enteredOdo, 0)} km) jest niższy niż poprzedni (${fmtNum(prevRec.odometer, 0)} km)!`;
+        }
+      }
+
+      function resetReceiptForm() {
+        $('r-edit-id').value = '';
+        $('r-date').value = todayISO();
+        $('r-currency').value = state.currency;
+        const defaultFuel = $('r-fuel').value || 'ON';
+        $('r-price').value = (state.prices[defaultFuel] ?? 6.00).toFixed(2);
+        $('r-liters').value = '';
+        $('r-total').value = '';
+        $('r-odometer').value = '';
+        $('r-note').value = '';
+        $('r-form-title').textContent = '🧾 Dodaj paragon z tankowania';
+        $('r-submit-btn').textContent = '💾 Zapisz paragon';
+        $('r-cancel-edit').classList.add('hidden');
+        lastReceiptEditedFields = ['r-price'];
+        updateOdometerPreview();
+      }
+
+      // Smart 3-field calculator (Price / Liters / Total)
+      ['r-price', 'r-liters', 'r-total'].forEach((fid) => {
+        $(fid).addEventListener('input', () => {
+          lastReceiptEditedFields = lastReceiptEditedFields.filter((x) => x !== fid);
+          lastReceiptEditedFields.push(fid);
+          if (lastReceiptEditedFields.length > 2) lastReceiptEditedFields.shift();
+
+          const p = parseFloat($('r-price').value);
+          const l = parseFloat($('r-liters').value);
+          const t = parseFloat($('r-total').value);
+
+          if (fid === 'r-price') {
+            if (!isNaN(p) && p > 0) {
+              if (!isNaN(l) && l > 0 && lastReceiptEditedFields.includes('r-liters')) {
+                $('r-total').value = (p * l).toFixed(2);
+              } else if (!isNaN(t) && t > 0) {
+                $('r-liters').value = (t / p).toFixed(2);
+              }
+            }
+          } else if (fid === 'r-liters') {
+            if (!isNaN(l) && l > 0) {
+              if (!isNaN(p) && p > 0) {
+                $('r-total').value = (p * l).toFixed(2);
+              } else if (!isNaN(t) && t > 0) {
+                $('r-price').value = (t / l).toFixed(2);
+              }
+            }
+          } else if (fid === 'r-total') {
+            if (!isNaN(t) && t > 0) {
+              if (!isNaN(p) && p > 0) {
+                $('r-liters').value = (t / p).toFixed(2);
+              } else if (!isNaN(l) && l > 0) {
+                $('r-price').value = (t / l).toFixed(2);
+              }
+            }
+          }
+          updateOdometerPreview();
+        });
+      });
+
+      $('r-odometer').addEventListener('input', updateOdometerPreview);
+      $('r-car').addEventListener('change', updateOdometerPreview);
+      $('r-date').addEventListener('change', updateOdometerPreview);
+
+      $('r-fuel').addEventListener('change', (e) => {
+        if (!$('r-edit-id').value) {
+          const pr = state.prices[e.target.value];
+          if (pr) $('r-price').value = pr.toFixed(2);
+        }
+      });
+
+      $('r-cancel-edit').addEventListener('click', resetReceiptForm);
+
+      $('receipt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = $('r-edit-id').value;
+        const date = $('r-date').value || todayISO();
+        const carId = $('r-car').value;
+        const carObj = getCarById(carId);
+        const fuel = $('r-fuel').value;
+        const currency = $('r-currency').value;
+        const price = parseFloat($('r-price').value) || 0;
+        const liters = parseFloat($('r-liters').value) || 0;
+        const total = parseFloat($('r-total').value) || (price * liters);
+        const odometer = parseFloat($('r-odometer').value) || 0;
+        const note = $('r-note').value.trim();
+
+        if (liters <= 0 || total <= 0) {
+          showToast('Wpisz poprawne litry i kwotę');
+          return;
+        }
+
+        if (odometer > 0) {
+          const prevRec = getPrevOdometerForForm(carId, date, editId, odometer);
+          if (prevRec && odometer < Number(prevRec.odometer)) {
+            const ok = confirm(`Wpisany stan licznika (${fmtNum(odometer, 0)} km) jest niższy niż poprzedni zapisany stan (${fmtNum(prevRec.odometer, 0)} km z ${prevRec.date}). Czy na pewno chcesz zapisać?`);
+            if (!ok) return;
+          }
+        }
+
+        // Remember latest fuel price
+        if (price > 0) {
+          state.prices[fuel] = price;
+        }
+
+        const existing = editId ? state.receipts.find((r) => r.id === editId) : null;
+        const legacyKm = (!odometer && existing && !existing.odometer && existing.km > 0) ? existing.km : 0;
+
+        const entry = {
+          id: editId || ('rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          date,
+          carId,
+          carName: carObj ? carObj.name : 'Inne auto',
+          fuel,
+          currency,
+          price,
+          liters,
+          total,
+          odometer,
+          km: legacyKm,
+          note
+        };
+
+        if (editId) {
+          const idx = state.receipts.findIndex((r) => r.id === editId);
+          if (idx >= 0) state.receipts[idx] = entry;
+          showToast('Zaktualizowano paragon');
+        } else {
+          state.receipts.push(entry);
+          showToast('Zapisano paragon!');
+        }
+
+        recalculateReceiptDistances();
+        saveState();
+        resetReceiptForm();
+        syncTrasaUI();
+        syncPaliwomatUI();
+        renderReceipts();
+        renderCarList();
+      });
+
+      // Period helpers
+      function getPeriodRange(period, offset) {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+
+        if (period === 'week') {
+          const day = (now.getDay() + 6) % 7; // Mon = 0
+          const start = new Date(now);
+          start.setDate(now.getDate() - day + offset * 7);
+          const end = new Date(start);
+          end.setDate(start.getDate() + 6);
+          end.setHours(23, 59, 59, 999);
+          const fmtShort = (d) => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const label = `Tydzień (${fmtShort(start)} – ${fmtShort(end)}.${end.getFullYear()})`;
+          return { start, end, label };
+        }
+
+        if (period === 'month') {
+          const start = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+          const end = new Date(start.getFullYear(), start.getMonth() + 1, 0, 23, 59, 59, 999);
+          const label = `${MONTHS_PL[start.getMonth()]} ${start.getFullYear()}`;
+          return { start, end, label };
+        }
+
+        if (period === 'year') {
+          const y = now.getFullYear() + offset;
+          const start = new Date(y, 0, 1);
+          const end = new Date(y, 11, 31, 23, 59, 59, 999);
+          return { start, end, label: `Rok ${y}` };
+        }
+
+        return { start: null, end: null, label: 'Cała historia' };
+      }
+
+      function parseISODate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1);
+      }
+
+      function getFilteredReceipts() {
+        const range = getPeriodRange(activePeriod, periodOffset);
+        const list = state.receipts.filter((r) => {
+          if (filterCarId !== 'ALL' && r.carId !== filterCarId) return false;
+          if (!range.start) return true;
+          const d = parseISODate(r.date);
+          return d >= range.start && d <= range.end;
+        });
+        return { list, range };
+      }
+
+      function renderReceipts() {
+        document.querySelectorAll('#r-period-chips .chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.period === activePeriod);
+        });
+        $('r-period-nav').classList.toggle('hidden', activePeriod === 'all');
+
+        const { list, range } = getFilteredReceipts();
+        $('r-period-label').textContent = range.label;
+        $('r-count-badge').textContent = `${list.length} ${list.length === 1 ? 'tankowanie' : (list.length >= 2 && list.length <= 4 ? 'tankowania' : 'tankowań')}`;
+
+        const cur = list.length ? list[0].currency : state.currency;
+        const totalSpent = list.reduce((s, r) => s + r.total, 0);
+        const totalLiters = list.reduce((s, r) => s + r.liters, 0);
+        const avgPrice = totalLiters > 0 ? totalSpent / totalLiters : 0;
+
+        const withKm = list.filter((r) => r.km > 0);
+        const totalKm = withKm.reduce((s, r) => s + r.km, 0);
+        const litersWithKm = withKm.reduce((s, r) => s + r.liters, 0);
+        const spentWithKm = withKm.reduce((s, r) => s + r.total, 0);
+        const realCons = totalKm > 0 ? (litersWithKm / totalKm) * 100 : 0;
+        const real100 = totalKm > 0 ? (spentWithKm / totalKm) * 100 : 0;
+
+        $('s-spent').textContent = fmtMoney(totalSpent, cur);
+        $('s-liters').textContent = fmtNum(totalLiters, 1) + ' L';
+        $('s-avg-price').textContent = avgPrice > 0 ? `${fmtNum(avgPrice, 2)} ${cur}/L` : '—';
+        $('s-km').textContent = totalKm > 0 ? `${fmtNum(totalKm, 0)} km` : '0 km';
+        $('s-real-cons').textContent = realCons > 0 ? `${fmtNum(realCons, 2)} L/100` : '—';
+        $('s-real-100').textContent = real100 > 0 ? fmtMoney(real100, cur) : '—';
+
+        renderChart(list, range);
+
+        const listEl = $('receipt-list');
+        if (!list.length) {
+          listEl.innerHTML = `<div class="empty-state">Brak paragonów w tym okresie.<br/>Dodaj pierwsze tankowanie powyżej albo prześlij wynik z Paliwomatu.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = list.map((r) => {
+          const metaParts = [];
+          if (Number(r.odometer) > 0) {
+            metaParts.push(`<span>🔢 Licznik: <strong>${fmtNum(r.odometer, 0)} km</strong></span>`);
+          }
+          if (r.km > 0) {
+            metaParts.push(`<span>🛣️ <strong>+${fmtNum(r.km, 0)} km</strong></span>`);
+            metaParts.push(`<span>🔥 <strong>${fmtNum((r.liters / r.km) * 100, 1)} L/100</strong></span>`);
+          } else if (Number(r.odometer) > 0 && r.isBaselineOdo) {
+            metaParts.push(`<span>📌 Stan początkowy</span>`);
+          }
+          const metaHtml = metaParts.length ? `<div class="item-meta">${metaParts.join('')}</div>` : '';
+          return `
+            <div class="receipt-item">
+              <div class="receipt-top">
+                <div>
+                  <strong>${escapeHtml(r.carName)}</strong>
+                  <span class="badge">${r.fuel}</span>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">📅 ${r.date}${r.note ? ' • ' + escapeHtml(r.note) : ''}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:17px; font-weight:900;">${fmtMoney(r.total, r.currency)}</div>
+                  <div style="font-size:12px; color:var(--muted); font-weight:700;">${fmtNum(r.liters, 2)} L × ${fmtNum(r.price, 2)}</div>
+                </div>
+              </div>
+              ${metaHtml}
+              <div class="item-actions">
+                <button class="btn btn-secondary btn-sm" onclick="shareSingleReceipt('${r.id}')">📤 Udostępnij</button>
+                <button class="btn btn-secondary btn-sm" onclick="editReceipt('${r.id}')">✏️ Edytuj</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteReceipt('${r.id}')">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderChart(list, range) {
+        const barsEl = $('r-chart-bars');
+        let buckets = [];
+
+        if (activePeriod === 'week') {
+          buckets = DAYS_SHORT.map((lbl, idx) => ({ lbl, val: 0, key: idx }));
+          list.forEach((r) => {
+            const d = parseISODate(r.date);
+            const idx = (d.getDay() + 6) % 7;
+            buckets[idx].val += r.total;
+          });
+          $('r-chart-title').textContent = 'Wydatki w dniach tygodnia';
+        } else if (activePeriod === 'month') {
+          buckets = [
+            { lbl: '1-7', val: 0 },
+            { lbl: '8-14', val: 0 },
+            { lbl: '15-21', val: 0 },
+            { lbl: '22-28', val: 0 },
+            { lbl: '29-31', val: 0 }
+          ];
+          list.forEach((r) => {
+            const day = parseISODate(r.date).getDate();
+            const bi = Math.min(4, Math.floor((day - 1) / 7));
+            buckets[bi].val += r.total;
+          });
+          $('r-chart-title').textContent = 'Wydatki w tygodniach miesiąca';
+        } else if (activePeriod === 'year') {
+          buckets = MONTHS_SHORT.map((lbl) => ({ lbl, val: 0 }));
+          list.forEach((r) => {
+            const m = parseISODate(r.date).getMonth();
+            buckets[m].val += r.total;
+          });
+          $('r-chart-title').textContent = 'Wydatki w miesiącach roku';
+        } else {
+          // Group by year
+          const map = {};
+          list.forEach((r) => {
+            const y = r.date.slice(0, 4);
+            map[y] = (map[y] || 0) + r.total;
+          });
+          const years = Object.keys(map).sort();
+          buckets = years.length
+            ? years.map((y) => ({ lbl: y, val: map[y] }))
+            : [{ lbl: String(new Date().getFullYear()), val: 0 }];
+          $('r-chart-title').textContent = 'Wydatki wg lat';
+        }
+
+        const maxVal = Math.max(...buckets.map((b) => b.val), 1);
+        barsEl.innerHTML = buckets.map((b) => {
+          const h = b.val > 0 ? Math.max(8, Math.round((b.val / maxVal) * 76)) : 4;
+          return `
+            <div class="chart-col">
+              <div class="chart-val">${b.val > 0 ? Math.round(b.val) : ''}</div>
+              <div class="chart-bar" style="height:${h}px; opacity:${b.val > 0 ? 1 : 0.22};"></div>
+              <div class="chart-lbl">${b.lbl}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('#r-period-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePeriod = btn.dataset.period;
+          periodOffset = 0;
+          renderReceipts();
+        });
+      });
+
+      $('r-prev-period').addEventListener('click', () => { periodOffset--; renderReceipts(); });
+      $('r-next-period').addEventListener('click', () => { periodOffset++; renderReceipts(); });
+      $('r-filter-car').addEventListener('change', (e) => { filterCarId = e.target.value; renderReceipts(); });
+
+      window.editReceipt = function (id) {
+        const r = state.receipts.find((x) => x.id === id);
+        if (!r) return;
+        $('r-edit-id').value = r.id;
+        $('r-date').value = r.date;
+        $('r-car').value = [...$('r-car').options].some((o) => o.value === r.carId) ? r.carId : 'OTHER';
+        $('r-fuel').value = r.fuel;
+        $('r-currency').value = r.currency;
+        $('r-price').value = r.price.toFixed(2);
+        $('r-liters').value = r.liters.toFixed(2);
+        $('r-total').value = r.total.toFixed(2);
+        $('r-odometer').value = Number(r.odometer) > 0 ? r.odometer : '';
+        $('r-note').value = r.note || '';
+        $('r-form-title').textContent = '✏️ Edytuj paragon';
+        $('r-submit-btn').textContent = '💾 Zapisz zmiany';
+        $('r-cancel-edit').classList.remove('hidden');
+        updateOdometerPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.deleteReceipt = function (id) {
+        if (!confirm('Usunąć ten paragon z historii?')) return;
+        state.receipts = state.receipts.filter((x) => x.id !== id);
+        recalculateReceiptDistances();
+        saveState();
+        renderReceipts();
+        renderCarList();
+        updateOdometerPreview();
+        showToast('Usunięto paragon');
+      };
+
+      window.shareSingleReceipt = function (id) {
+        const r = state.receipts.find((x) => x.id === id);
+        if (!r) return;
+        const lines = [
+          `🧾 PALIWO — Paragon z tankowania (${r.date})`,
+          `🚗 Auto: ${r.carName}`,
+          `🔥 Paliwo: ${FUEL_NAMES[r.fuel] || r.fuel}`,
+          `⛽ Zatankowano: ${fmtNum(r.liters, 2)} L × ${fmtNum(r.price, 2)} ${r.currency}/L`,
+          `💰 Kwota: ${fmtMoney(r.total, r.currency)}`
+        ];
+        if (Number(r.odometer) > 0) {
+          lines.push(`🔢 Stan licznika: ${fmtNum(r.odometer, 0)} km`);
+        }
+        if (r.km > 0) {
+          const cons = (r.liters / r.km) * 100;
+          lines.push(`🛣️ Przejechane: ${fmtNum(r.km, 0)} km (spalanie: ${fmtNum(cons, 2)} L/100 km)`);
+        }
+        if (r.note) lines.push(`📍 Stacja/notatka: ${r.note}`);
+        openShareModal(lines.join('\n'));
+      };
+
+      $('btn-share-summary').addEventListener('click', () => {
+        const { list, range } = getFilteredReceipts();
+        const cur = list.length ? list[0].currency : state.currency;
+        const totalSpent = list.reduce((s, r) => s + r.total, 0);
+        const totalLiters = list.reduce((s, r) => s + r.liters, 0);
+        const avgPrice = totalLiters > 0 ? totalSpent / totalLiters : 0;
+        const withKm = list.filter((r) => r.km > 0);
+        const totalKm = withKm.reduce((s, r) => s + r.km, 0);
+        const realCons = totalKm > 0 ? (withKm.reduce((s, r) => s + r.liters, 0) / totalKm) * 100 : 0;
+
+        const carFilterName = filterCarId === 'ALL'
+          ? 'Wszystkie auta'
+          : (getCarById(filterCarId)?.name || 'Inne auto');
+
+        const lines = [
+          `📊 PALIWO — Podsumowanie: ${range.label}`,
+          `🚗 Pojazd: ${carFilterName}`,
+          `🧾 Liczba tankowań: ${list.length}`,
+          `💰 Wydano razem: ${fmtMoney(totalSpent, cur)}`,
+          `⛽ Zatankowano: ${fmtNum(totalLiters, 1)} L (śr. ${avgPrice > 0 ? fmtNum(avgPrice, 2) + ' ' + cur + '/L' : '—'})`
+        ];
+        if (totalKm > 0) {
+          lines.push(`🛣️ Przejechane: ${fmtNum(totalKm, 0)} km • Realne spalanie: ${fmtNum(realCons, 2)} L/100 km`);
+        }
+        openShareModal(lines.join('\n'));
+      });
+
+      /* ========= TAB 4: GARAŻ LOGIC ========= */
+      let gLpg80 = false;
+
+      $('g-lpg80-toggle').addEventListener('click', () => {
+        gLpg80 = !gLpg80;
+        $('g-lpg80-sw').classList.toggle('on', gLpg80);
+      });
+
+      $('g-fuel').addEventListener('change', (e) => {
+        gLpg80 = e.target.value === 'LPG';
+        $('g-lpg80-sw').classList.toggle('on', gLpg80);
+      });
+
+      function resetCarForm() {
+        $('g-edit-id').value = '';
+        $('g-name').value = '';
+        $('g-engine').value = '';
+        $('g-fuel').value = 'ON';
+        $('g-tank').value = '';
+        $('g-trasa').value = '';
+        $('g-miasto').value = '';
+        $('g-mieszany').value = '';
+        gLpg80 = false;
+        $('g-lpg80-sw').classList.remove('on');
+        $('g-form-title').textContent = '➕ Dodaj samochód do garażu';
+        $('g-submit-btn').textContent = '🚗 Zapisz pojazd';
+        $('g-cancel-edit').classList.add('hidden');
+      }
+
+      $('g-cancel-edit').addEventListener('click', resetCarForm);
+
+      $('car-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = $('g-edit-id').value;
+        const car = {
+          id: editId || ('car_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          name: $('g-name').value.trim(),
+          engine: $('g-engine').value.trim(),
+          fuel: $('g-fuel').value,
+          tank: parseFloat($('g-tank').value) || 60,
+          lpg80: gLpg80,
+          trasa: parseFloat($('g-trasa').value) || 6.0,
+          miasto: parseFloat($('g-miasto').value) || 8.0,
+          mieszany: parseFloat($('g-mieszany').value) || 7.0
+        };
+
+        if (!car.name) return;
+
+        if (editId) {
+          const idx = state.cars.findIndex((c) => c.id === editId);
+          if (idx >= 0) state.cars[idx] = car;
+          showToast('Zaktualizowano pojazd');
+        } else {
+          state.cars.push(car);
+          state.trasa.carId = car.id;
+          state.trasa.fuel = car.fuel;
+          state.trasa.consumption = car.mieszany;
+          state.paliwomat.carId = car.id;
+          state.paliwomat.tank = car.tank;
+          state.paliwomat.fuel = car.fuel;
+          state.paliwomat.lpg80 = car.lpg80;
+          showToast('Dodano pojazd do garażu!');
+        }
+
+        saveState();
+        resetCarForm();
+        refreshCarSelects();
+        renderCarList();
+        syncTrasaUI();
+        syncPaliwomatUI();
+      });
+
+      function renderCarList() {
+        const listEl = $('car-list');
+        if (!state.cars.length) {
+          listEl.innerHTML = `<div class="empty-state">Garaż jest pusty. Dodaj swój pierwszy samochód powyżej.</div>`;
+          return;
+        }
+        listEl.innerHTML = state.cars.map((c) => `
+          <div class="car-item">
+            <div class="car-top">
+              <div>
+                <strong>${escapeHtml(c.name)}</strong>
+                ${c.engine ? `<span style="color:var(--muted); font-size:13px;"> • ${escapeHtml(c.engine)}</span>` : ''}
+                <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="badge">${c.fuel}</span>
+                  <span class="badge">Bak: ${c.tank} L${c.lpg80 ? ' (80%)' : ''}</span>
+                  ${getLatestOdometerForCar(c.id) > 0 ? `<span class="badge">Licznik: ${fmtNum(getLatestOdometerForCar(c.id), 0)} km</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="item-meta">
+              <span>Trasa: <strong>${fmtNum(c.trasa, 1)} L</strong></span>
+              <span>Miasto: <strong>${fmtNum(c.miasto, 1)} L</strong></span>
+              <span>Mieszany: <strong>${fmtNum(c.mieszany, 1)} L</strong></span>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-secondary btn-sm" onclick="editCar('${c.id}')">✏️ Edytuj</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCar('${c.id}')">🗑️ Usuń</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.editCar = function (id) {
+        const c = getCarById(id);
+        if (!c) return;
+        $('g-edit-id').value = c.id;
+        $('g-name').value = c.name;
+        $('g-engine').value = c.engine || '';
+        $('g-fuel').value = c.fuel || 'ON';
+        $('g-tank').value = c.tank;
+        $('g-trasa').value = c.trasa;
+        $('g-miasto').value = c.miasto;
+        $('g-mieszany').value = c.mieszany;
+        gLpg80 = !!c.lpg80;
+        $('g-lpg80-sw').classList.toggle('on', gLpg80);
+        $('g-form-title').textContent = '✏️ Edytuj pojazd';
+        $('g-submit-btn').textContent = '💾 Zapisz zmiany';
+        $('g-cancel-edit').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.deleteCar = function (id) {
+        if (!confirm('Usunąć ten samochód z garażu?')) return;
+        state.cars = state.cars.filter((c) => c.id !== id);
+        saveState();
+        refreshCarSelects();
+        renderCarList();
+        syncTrasaUI();
+        syncPaliwomatUI();
+        showToast('Usunięto pojazd');
+      };
+
+      /* ========= BACKUP & CSV EXPORT ========= */
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 250);
+      }
+
+      $('btn-export-json').addEventListener('click', () => {
+        downloadFile(`paliwo-kopia-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast('Pobrano kopię zapasową JSON');
+      });
+
+      $('btn-import-json').addEventListener('click', () => $('import-json-input').click());
+
+      $('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.cars)) throw new Error('Invalid format');
+            state = { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+            saveState();
+            initAll();
+            showToast('Wczytano kopię zapasową!');
+          } catch (err) {
+            showToast('Błąd: nieprawidłowy plik JSON');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      $('btn-export-csv').addEventListener('click', () => {
+        if (!state.receipts.length) {
+          showToast('Brak paragonów do eksportu');
+          return;
+        }
+        const header = 'Data;Auto;Paliwo;Cena_za_L;Litry;Kwota;Waluta;Stan_licznika_km;Przejechane_km;Spalanie_L_100km;Notatka';
+        const rows = state.receipts.map((r) => {
+          const cons = r.km > 0 ? ((r.liters / r.km) * 100).toFixed(2) : '';
+          return [
+            r.date,
+            `"${(r.carName || '').replace(/"/g, '""')}"`,
+            r.fuel,
+            r.price.toFixed(2).replace('.', ','),
+            r.liters.toFixed(2).replace('.', ','),
+            r.total.toFixed(2).replace('.', ','),
+            r.currency,
+            Number(r.odometer) > 0 ? String(r.odometer).replace('.', ',') : '',
+            r.km > 0 ? String(r.km).replace('.', ',') : '',
+            cons.replace('.', ','),
+            `"${(r.note || '').replace(/"/g, '""')}"`
+          ].join(';');
+        });
+        downloadFile(`paliwo-paragony-${todayISO()}.csv`, '\uFEFF' + [header, ...rows].join('\n'), 'text/csv;charset=utf-8');
+        showToast('Wyeksportowano CSV!');
+      });
+
+      /* ========= SHARE MODAL (MESSENGER / WHATSAPP / SMS / COPY) ========= */
+      function openShareModal(text) {
+        $('share-text').value = text;
+        $('share-modal').classList.add('open');
+      }
+
+      function closeShareModal() {
+        $('share-modal').classList.remove('open');
+      }
+
+      $('share-close').addEventListener('click', closeShareModal);
+      $('share-modal').addEventListener('click', (e) => {
+        if (e.target === $('share-modal')) closeShareModal();
+      });
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast('Skopiowano treść do schowka!');
+            return true;
+          }
+        } catch (e) {}
+        const ta = $('share-text');
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('Skopiowano treść do schowka!');
+          return true;
+        } catch (e) {
+          showToast('Zaznacz i skopiuj tekst ręcznie');
+          return false;
+        }
+      }
+
+      $('share-native').addEventListener('click', async () => {
+        const text = $('share-text').value;
+        // 1. Native Capacitor Share plugin (inside Android APK)
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
+            await window.Capacitor.Plugins.Share.share({
+              title: 'Paliwo — Wyliczenie',
+              text: text,
+              dialogTitle: 'Udostępnij wyliczenie (Messenger, WhatsApp, SMS...)'
+            });
+            closeShareModal();
+            return;
+          }
+        } catch (err) {
+          if (String(err).toLowerCase().includes('cancel')) return;
+        }
+
+        // 2. Web Share API (Chrome Android / PWA)
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: 'Paliwo — Wyliczenie',
+              text: text
+            });
+            closeShareModal();
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+
+        // 3. Graceful fallback: copy to clipboard
+        await copyText(text);
+        showToast('Skopiowano! Wklej w Messengerze lub SMS');
+      });
+
+      $('share-wa').addEventListener('click', () => {
+        const text = $('share-text').value;
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener');
+      });
+
+      $('share-sms').addEventListener('click', () => {
+        const text = $('share-text').value;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const sep = isIOS ? '&' : '?';
+        window.location.href = `sms:${sep}body=${encodeURIComponent(text)}`;
+      });
+
+      $('share-copy').addEventListener('click', () => copyText($('share-text').value));
+
+      /* ========= SERVICE WORKER REGISTRATION ========= */
+      if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      /* ========= INIT ========= */
+      function initAll() {
+        recalculateReceiptDistances();
+        applyTheme(state.theme);
+        refreshCarSelects();
+        syncTrasaUI();
+        syncPaliwomatUI();
+        resetReceiptForm();
+        renderReceipts();
+        renderCarList();
+      }
+
+      initAll();
+    })();
+  </script>
+</body>
+</html>
